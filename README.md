@@ -188,7 +188,7 @@ Unas 318 pruebas, todas con datos **inventados**. `tests/browser/` abre la web r
 
 ## 10. Reglas que no se pueden saltar
 
-Vienen del propietario del proyecto y de la autorización de scraping del 27-10-2026:
+Vienen del responsable del proyecto (autorización de scraping de octubre de 2026):
 
 - Comprobar `robots.txt` antes de leer; no llamar a rutas que prohíba.
 - Pausa **al azar** entre peticiones (30–60 s por defecto, nunca menos de 5 s; `app/collectors/pacing.py`).
@@ -196,7 +196,7 @@ Vienen del propietario del proyecto y de la autorización de scraping del 27-10-
 - Un bloqueo, un captcha o un error HTTP **detiene** la recogida; una ficha ilegible se anota y se salta.
 - No desactivar la verificación TLS.
 - No usar sesiones, cookies ni tokens copiados de un navegador para llamar a APIs de un proveedor.
-- No ampliar de unas pocas fichas de prueba a todo el catálogo de un proveedor sin enseñar los resultados y tener la confirmación del propietario.
+- No ampliar de unas pocas fichas de prueba a todo el catálogo de un proveedor sin enseñar los resultados y tener la confirmación del responsable del proyecto.
 - Las recogidas largas se hacen en el PC de recogida, no en el de desarrollo.
 - Ningún secreto en Git. Los CLAUDE.md y los `docs/` no llevan claves.
 
