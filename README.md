@@ -23,7 +23,7 @@ Herramienta interna para que administración compare **lo que cuesta un trabajo 
 
 - **Proveedores:** Print24, Truyol, Onlineprinters, Printai, TusKamisetas; Stricker está en la lista pero no publica precios sin cuenta de revendedor. **Nuestra web** (`laimprentadeinternet`) es un proveedor más marcado como `own`.
 - **Stack:** Python 3.12, FastAPI + Uvicorn, SQLite, Playwright (Chromium) para leer webs con navegador, web estática en `web/` (HTML + JS + CSS, sin framework ni compilación).
-- **Código:** repositorio de GitHub `AleexX26/API`, rama `main` (https://github.com/AleexX26/API). En el PC de desarrollo está en `C:\Users\minis\Desktop\Proyectos\API`.
+- **Código:** este repositorio de Git, rama `main`. La dirección donde esté alojado depende de dónde lo hayas recibido (GitHub de la agencia o carpeta compartida).
 - **Los datos NO están en Git** (carpeta `data/`, ~40 MB de SQLite más cachés): viajan por ZIP entre PC (ver [§5](#5-cómo-se-recogen-los-datos-hoy)). Sin datos la web arranca pero está vacía.
 
 > **Dónde guardarlo para el equipo.** Si se sube a otro repositorio (p. ej. la organización de la agencia) o a una carpeta compartida, hay que llevar: el repositorio completo **sin** `.env`, `.venv`, `data/` ni `dist/`; y, aparte, el ZIP de datos (`dist/API-para-otro-pc.zip`, lo genera la opción 6 de `herramientas/Herramientas.cmd`). Los secretos nunca viajan en el repositorio ni en el ZIP (ver [§6](#6-conectar-apis)).
@@ -33,7 +33,7 @@ Herramienta interna para que administración compare **lo que cuesta un trabajo 
 Requisitos: Windows, Git y Python 3.12 (o 3.11+).
 
 ```powershell
-git clone https://github.com/AleexX26/API.git
+git clone <dirección-del-repositorio> API
 cd API
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-web.txt
