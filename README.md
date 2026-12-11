@@ -1,14 +1,17 @@
-# Print24 importer — prototipo local
+# Comparador de precios de proveedores de imprenta
 
-El objetivo se ha ampliado a un comparador interno entre seis proveedores. Inventario,
-fuentes y requisitos en [[docs/proveedores]]. El código de importación sigue siendo
-monoproveedor Print24; la comparación entre imprentas todavía no está implementada.
+Herramienta interna (Python + FastAPI + SQLite + web estática) que compara lo que cuesta un trabajo en
+Print24, Truyol, Onlineprinters, Printai y TusKamisetas con lo que cobra nuestra web (La Imprenta de Internet).
 
-Prototipo de importación local y descubrimiento web limitado. El usuario confirmó
-autorización de scraping el 27-10-2026. Todavía no contiene un catálogo de precios
-reales ni una integración completa. Investigación en
-[[docs/investigacion_api]] y diseño en [[docs/arquitectura]].
-Resultados iniciales y posteriores en [[docs/validacion]].
+**¿Vas a conectar APIs, añadir un proveedor o cambiar algo? Empieza por [[docs/TRASPASO]]**: dónde está el
+código, cómo arrancarlo, cómo se guardan los datos, dónde van las claves (`.env`), cómo conectar la API de
+Print24 y la de WooCommerce, las reglas de recogida y qué falta por hacer. `CLAUDE.md` guarda el historial de
+decisiones técnicas. Arranque rápido: `Abrir comparador.cmd` (o `python web_server.py --open`) → http://127.0.0.1:8765.
+
+El resto de este archivo es el **cuaderno de laboratorio del prototipo inicial de Print24** (se conserva por
+historia; algunas frases están superadas, por ejemplo «la comparación entre imprentas no está implementada»).
+El usuario confirmó la autorización de scraping el 27-10-2026. Investigación en [[docs/investigacion_api]], diseño
+en [[docs/arquitectura]] y resultados en [[docs/validacion]]; inventario de proveedores en [[docs/proveedores]].
 
 ## Descubrimiento web autorizado
 
