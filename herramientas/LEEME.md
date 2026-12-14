@@ -6,7 +6,7 @@ Lo que se usa a diario está fuera, en la carpeta principal: **`Abrir comparador
 | Archivo | Qué hace | Cuándo |
 |---|---|---|
 | `Herramientas.cmd` | Menú con todo lo demás (ver abajo). También acepta argumento: `Herramientas.cmd recoger`, `importar`, `estado`, `parar`, `preparar`, `empaquetar` | Doble clic |
-| `instalar_todo.bat` | Instala Git y Python, descarga el código de GitHub, descomprime `API-datos.zip` y prepara el entorno | PC nuevo, desde cero. Se puede copiar suelto al PC nuevo |
+| `instalar_todo.bat` | Instala Git y Python, descarga el código (dirección como argumento, en `repositorio.txt` o preguntada), prepara el entorno con Playwright y Chromium, crea el `.env` y descomprime los datos (`API-para-otro-pc.zip` o `API-datos.zip`) | PC nuevo, desde cero. Se puede copiar suelto al PC nuevo |
 
 Opciones del menú de `Herramientas.cmd`:
 

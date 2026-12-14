@@ -164,8 +164,12 @@ if errorlevel 1 ( echo Fallo al crear el entorno. & exit /b 1 )
 echo.
 echo === Instalando dependencias ===
 "%PY%" -m pip install --upgrade pip
-"%PY%" -m pip install -r requirements.txt -r requirements-web.txt
+"%PY%" -m pip install -r requirements.txt -r requirements-web.txt -r requirements-test.txt
 if errorlevel 1 ( echo Fallo al instalar. Revisa la conexion a Internet. & exit /b 1 )
+echo.
+echo === Instalando Chromium para Playwright ^(unos 300 MB; lo usan las recogidas con navegador y las pruebas^) ===
+"%PY%" -m playwright install chromium
+if errorlevel 1 ( echo Fallo al instalar Chromium. Revisa la conexion y vuelve a ejecutar la opcion 5. & exit /b 1 )
 echo.
 echo === Pasando los tests ===
 "%PY%" -m pytest -q --basetemp ".test-runs\nuevo-pc"
@@ -183,8 +187,9 @@ if errorlevel 1 exit /b 1
 if exist "%PY%" "%PY%" -c "import sqlite3; d=sqlite3.connect('data/catalog.sqlite3', timeout=60); d.execute('PRAGMA wal_checkpoint(TRUNCATE)'); d.close()"
 if not exist "dist" mkdir "dist"
 if exist "dist\API-para-otro-pc.zip" del "dist\API-para-otro-pc.zip"
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$root = (Get-Location).Path; $tmp = Join-Path $env:TEMP 'API-para-otro-pc'; if (Test-Path $tmp) { Remove-Item $tmp -Recurse -Force }; New-Item -ItemType Directory $tmp | Out-Null; $skip = '\\(\.venv|\.venv-browser|\.uv-cache|\.test-runs|\.pytest_cache|__pycache__|dist)(\\|$)'; Get-ChildItem $root -Recurse -File -Force | Where-Object { $_.FullName -notmatch $skip -and $_.Name -notlike '*.sqlite3-wal' -and $_.Name -notlike '*.sqlite3-shm' } | ForEach-Object { $rel = $_.FullName.Substring($root.Length + 1); $dest = Join-Path (Join-Path $tmp 'API') $rel; New-Item -ItemType Directory (Split-Path $dest) -Force | Out-Null; Copy-Item $_.FullName $dest }; Compress-Archive -Path (Join-Path $tmp 'API') -DestinationPath (Join-Path $root 'dist\API-para-otro-pc.zip') -CompressionLevel Optimal; Remove-Item $tmp -Recurse -Force"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$root = (Get-Location).Path; $tmp = Join-Path $env:TEMP 'API-para-otro-pc'; if (Test-Path $tmp) { Remove-Item $tmp -Recurse -Force }; New-Item -ItemType Directory $tmp | Out-Null; $skip = '\\(\.venv|\.venv-browser|\.uv-cache|\.test-runs|\.pytest_cache|__pycache__|dist)(\\|$)'; Get-ChildItem $root -Recurse -File -Force | Where-Object { $_.FullName -notmatch $skip -and $_.Name -ne '.env' -and $_.Name -notlike '*.sqlite3-wal' -and $_.Name -notlike '*.sqlite3-shm' } | ForEach-Object { $rel = $_.FullName.Substring($root.Length + 1); $dest = Join-Path (Join-Path $tmp 'API') $rel; New-Item -ItemType Directory (Split-Path $dest) -Force | Out-Null; Copy-Item $_.FullName $dest }; Compress-Archive -Path (Join-Path $tmp 'API') -DestinationPath (Join-Path $root 'dist\API-para-otro-pc.zip') -CompressionLevel Optimal; Remove-Item $tmp -Recurse -Force"
 echo.
 echo Creado: dist\API-para-otro-pc.zip
 echo Copialo al otro PC, descomprimelo y sigue docs\MIGRACION.md
+echo El ZIP NO lleva el archivo .env: las claves se ponen a mano en cada PC.
 exit /b 0

@@ -46,8 +46,9 @@ Para ver datos reales, descomprime el ZIP de datos dentro de la carpeta del proy
 ```
 
 - `Abrir comparador.cmd` hace lo mismo con doble clic. `Abrir comparador para la oficina.cmd` lo abre a la red local (`--lan`, solo lectura para los demás PC; solo el PC anfitrión guarda precios anotados y ajustes).
-- PC nuevo desde cero: copiar `herramientas/instalar_todo.bat` (y el ZIP) y hacer doble clic; instala Git y Python, clona y prepara todo.
-- Pruebas de navegador necesitan además `requirements-test.txt` y Chromium (`playwright install chromium`).
+- **PC nuevo desde cero, con un doble clic:** copia solo `herramientas/instalar_todo.bat` (y el ZIP de datos, si lo tienes) al PC nuevo y ejecútalo. Hace todo esto: instala Git y Python 3.12 (con `winget`), descarga el código, crea el entorno `.venv`, instala las dependencias **incluidos Playwright y Chromium**, pasa los tests, crea el `.env` desde la plantilla y descomprime los datos. La dirección del repositorio se la das como argumento (`instalar_todo.bat https://…`), en un archivo `repositorio.txt` junto al `.bat`, o te la pregunta. Reconoce `API-para-otro-pc.zip` (de la opción 6 de `Herramientas.cmd`; de él solo usa la carpeta `data`) y `API-datos.zip` (solo datos), junto al `.bat` o en Descargas.
+- Si ya tienes el código y solo falta el entorno: opción 5 de `herramientas/Herramientas.cmd` (crea `.venv`, instala todo, también Playwright y Chromium, y pasa los tests).
+- Después de instalar, abre el `.env` y pon las claves reales (no viajan en Git ni en el ZIP).
 
 ## 3. Mapa del código
 
