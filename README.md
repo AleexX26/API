@@ -119,6 +119,37 @@ Cada proveedor tiene su lector en `app/collectors/`. Se lanzan con `python -m ap
 
 ## 6. Conectar APIs
 
+### 6.0 Varias APIs a la vez: el método común
+
+Se espera conectar **varias** APIs de proveedores (no solo una o dos), así que el método es el mismo para todas: **un módulo por API, una clave por proveedor en el `.env`, y todo escribe en la misma tabla `supplier_offers`**. Así la web no cambia: en cuanto un proveedor tiene precios en esa tabla, sale solo en las búsquedas.
+
+Estado de cada proveedor (actualízalo al conectar cada API):
+
+| Proveedor | Cómo se obtienen hoy los precios | API |
+|---|---|---|
+| Print24 | Lectura de fichas + capturas manuales | Clave oficial pendiente de recibir (§6.1) |
+| Nuestra tienda (WooCommerce) | `woocommerce.py`: catálogo y estado | **Hecha**, solo lectura (§6.2) |
+| Nuestra web (configuradores Uni CPO) | Chromium sobre cada configurador | Sin API; ver §6.4 |
+| Truyol | Chromium sobre su tabla de precios | Por preguntar al proveedor |
+| Onlineprinters | HTML con caché | Por preguntar al proveedor |
+| Printai | HTML con caché | Por preguntar al proveedor |
+| TusKamisetas | HTML con caché | Por preguntar al proveedor |
+| Stricker | No publica precios sin cuenta de revendedor | Por preguntar al proveedor |
+
+«Por preguntar» significa que no se sabe todavía si ofrecen API: **no lo supongas**, se pregunta al proveedor y se pide su documentación.
+
+**Receta para cada API nueva** (repítela por proveedor):
+
+1. **Pide y lee la documentación** del proveedor: dirección base, autenticación, límites de uso, qué devuelve y con qué IVA/envío. No inventes campos.
+2. **Clave en el `.env`** con el prefijo del proveedor: `<PROVEEDOR>_API_URL`, `<PROVEEDOR>_API_KEY` (y `<PROVEEDOR>_API_SECRET` si hace falta), por ejemplo `PRINT24_API_KEY`, `TRUYOL_API_KEY`. Añade las mismas variables a `.env.example` con valores de ejemplo (§6.3). Una clave por proveedor y, si se puede, de **solo lectura**.
+3. **Un módulo por API** en `app/collectors/<proveedor>_api.py`, con la forma de `woocommerce.py`: leer credenciales del `.env`, solo `GET` de las rutas necesarias (lista cerrada `ALLOWED`), solo HTTPS, sin redirecciones, clave en la cabecera (nunca en la URL), errores que no muestran la clave y `pacing.human_pause()` entre peticiones.
+4. **Escribe en `supplier_offers`** con `offers.replace_offers(db, provider, url, name, rows, observed_at)` (§4). Rellena `tax_status` y `shipping` con lo que diga la API; si no lo dice, `unknown`.
+5. **Pruebas** con respuestas inventadas (copia el estilo de `tests/test_woocommerce.py`): comprueba que rechaza rutas no permitidas, que no filtra la clave y que sustituye sin duplicar.
+6. **Regístralo** en `app/collectors/status.py` (sale en «Estado de los datos») y en el menú `herramientas/Herramientas.cmd` (opción 1), y actualiza la tabla de arriba y `CLAUDE.md`.
+7. **Convive con la lectura de web**: mientras la API no cubra un producto, el lector de web sigue sirviendo. `replace_group` solo sustituye lo del grupo que escribes, así que no pisas otros proveedores ni otros productos.
+
+**Si el código de varias APIs se repite** (leer el `.env`, pedir con límite de ritmo, enmascarar claves), extráelo a un único módulo común (por ejemplo `app/collectors/api_client.py`) en vez de copiar `woocommerce.py` cinco veces. Hazlo cuando tengas la segunda API real, no antes: así sabrás qué es realmente común.
+
 ### 6.1 Print24 — clave oficial pendiente
 
 Print24 va a dar una **clave de API oficial** (tarda unas dos semanas desde la petición) y habrá que pedir también su documentación. Hasta entonces los precios de Print24 salen de leer sus fichas y de capturas manuales. **No** hay todavía ningún código que use la clave. Cuando llegue:
@@ -156,7 +187,7 @@ WOO_KEY=ck_pega_aqui_la_clave_de_cliente
 WOO_SECRET=cs_pega_aqui_el_secreto_de_cliente
 ```
 
-La clave de WooCommerce se crea en *WooCommerce → Ajustes → Avanzado → API REST → Añadir clave → Permisos: Solo lectura*. Para una API nueva: añade sus variables a `.env.example` (con ejemplos) y léelas con el mismo `load_env`/`credentials` de `woocommerce.py`. No pegues claves reales en `CLAUDE.md`, en `docs/`, en el chat ni en el ZIP de datos.
+La clave de WooCommerce se crea en *WooCommerce → Ajustes → Avanzado → API REST → Añadir clave → Permisos: Solo lectura*. Para cada API nueva: añade sus variables a `.env.example` (con ejemplos), con el prefijo del proveedor (`PRINT24_API_KEY`, `TRUYOL_API_KEY`…, ver §6.0), y léelas con el mismo `load_env`/`credentials` de `woocommerce.py`. Cada PC rellena su propio `.env`; las claves no se comparten por Git ni por el ZIP. No pegues claves reales en `CLAUDE.md`, en `docs/`, en el chat ni en el ZIP de datos.
 
 ### 6.4 Uni CPO (configurador de nuestra web)
 
